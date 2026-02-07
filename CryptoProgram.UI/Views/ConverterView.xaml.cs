@@ -1,0 +1,31 @@
+﻿using CryptoProgram.UI.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace CryptoProgram.UI.Views
+{
+    /// <summary>
+    /// Interaction logic for ConverterView.xaml
+    /// </summary>
+    public partial class ConverterView : Page
+    {
+        public ConverterView(ConverterViewModel viewModel)
+        {
+            InitializeComponent();
+            DataContext = viewModel;
+        }
+      
+    }
+}

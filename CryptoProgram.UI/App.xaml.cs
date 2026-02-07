@@ -6,6 +6,7 @@ using Microsoft.Extensions.Hosting;
 using CryptoProgram.Core;
 using CryptoProgram.Infrastructure;
 using CryptoProgram.UI.ViewModels;
+using CryptoProgram.UI.Views;
 
 namespace CryptoProgram.UI
 {
@@ -14,6 +15,7 @@ namespace CryptoProgram.UI
         private readonly IHost _host;
         public App()
         {
+
             _host = Host.CreateDefaultBuilder()
                 .ConfigureServices((context, services) =>
                 {
@@ -22,9 +24,16 @@ namespace CryptoProgram.UI
                     services.AddDbContext(connectionString!);
                     services.AddInfrastructureServices();
                     services.AddGenericRepository();
-                    services.AddCoreServices();
-                    services.AddTransient<MainViewModel>();
+                 
+
+                    //Add ViewModels
+                    services.AddSingleton<MainViewModel>();
+                    services.AddTransient<HomeViewModel>();
+                    services.AddTransient<ConverterViewModel>();
+                    //Add Views
                     services.AddSingleton<MainWindow>();
+                    services.AddTransient<HomeView>();
+                    services.AddTransient<ConverterView>();
                 })
                 .Build();
         }

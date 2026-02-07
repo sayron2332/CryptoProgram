@@ -8,7 +8,6 @@
 
   <ItemGroup>
     <Folder Include="Entites\" />
-    <Folder Include="Dtos\" />
     <Folder Include="Specifications\" />
   </ItemGroup>
 

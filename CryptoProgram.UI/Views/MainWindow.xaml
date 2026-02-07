@@ -1,0 +1,29 @@
+﻿<Window x:Class="CryptoProgram.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CryptoProgram.UI"
+        xmlns:viewmodels="clr-namespace:CryptoProgram.UI.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
+        mc:Ignorable="d"
+        Title="CryptoProgram" Height="500" Width="900">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#252526" Padding="20,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="CRYPTO PROGRAM" Foreground="Gold" FontWeight="Bold" 
+                       FontSize="18" VerticalAlignment="Center" Margin="0,0,50,0"/>
+                <Button Content="Home" Foreground="White" FontSize="16" Background="#252526" BorderBrush="#252526" Command="{Binding NavigateToHomeCommand}" Margin="5"/>
+                <Button Content="Converter" Foreground="White" FontSize="16" Background="#252526" BorderBrush="#252526" Command="{Binding NavigateToConverterCommand}" Margin="5"/>
+            </StackPanel>
+        </Border>
+
+        <Frame Grid.Row="1" 
+           Content="{Binding CurrentPage}" 
+           NavigationUIVisibility="Hidden" />
+    </Grid>
+</Window>
