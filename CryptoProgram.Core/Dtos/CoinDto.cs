@@ -19,7 +19,5 @@ namespace CryptoProgram.Core.Dtos
         [JsonPropertyName("current_price")]
         public decimal Price { get; set; }
 
-        [JsonPropertyName("price_change_percentage_24h")]
-        public double Change24h { get; set; }
     }
 }

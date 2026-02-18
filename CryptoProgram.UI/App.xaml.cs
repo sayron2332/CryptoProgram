@@ -1,10 +1,8 @@
-﻿using System.IO;
-using System.Windows;
+﻿using System.Windows;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using CryptoProgram.Core;
-using CryptoProgram.Infrastructure;
 using CryptoProgram.UI.ViewModels;
 using CryptoProgram.UI.Views;
 
@@ -20,20 +18,19 @@ namespace CryptoProgram.UI
                 .ConfigureServices((context, services) =>
                 {
                    
-                    var connectionString = context.Configuration.GetConnectionString("DefaultConnection");
-                    services.AddDbContext(connectionString!);
-                    services.AddInfrastructureServices();
-                    services.AddGenericRepository();
-                 
-
+                   
+                    services.AddCoreServices();
+                    
                     //Add ViewModels
                     services.AddSingleton<MainViewModel>();
                     services.AddTransient<HomeViewModel>();
-                    services.AddTransient<ConverterViewModel>();
+                    services.AddTransient<CoinDetailsViewModel>();
+                  
                     //Add Views
                     services.AddSingleton<MainWindow>();
                     services.AddTransient<HomeView>();
-                    services.AddTransient<ConverterView>();
+                    services.AddTransient<CoinDetailsView>();
+                
                 })
                 .Build();
         }

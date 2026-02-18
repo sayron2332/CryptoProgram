@@ -1,0 +1,24 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="m_Home">Головна</sys:String>
+    <sys:String x:Key="m_Converter">Конвертер</sys:String>
+    <sys:String x:Key="m_LangToggle">EN</sys:String>
+    <sys:String x:Key="h_Top">Топ</sys:String>
+    <sys:String x:Key="h_Currencies">валют</sys:String>
+
+    <sys:String x:Key="h_Count">Кількість:</sys:String>
+    <sys:String x:Key="h_Update">Оновити</sys:String>
+    <sys:String x:Key="h_Search">Пошук</sys:String>
+
+    <sys:String x:Key="h_ColSymbol">Символ</sys:String>
+    <sys:String x:Key="h_ColName">Назва</sys:String>
+    <sys:String x:Key="h_ColPrice">Ціна (USD)</sys:String>
+
+    <sys:String x:Key="d_Price">Поточна ціна</sys:String>
+    <sys:String x:Key="d_Change">Зміна 24г</sys:String>
+    <sys:String x:Key="d_Cap">Капіталізація</sys:String>
+    <sys:String x:Key="d_Markets">Доступні ринки</sys:String>
+    <sys:String x:Key="d_ColExchange">Біржа</sys:String>
+    <sys:String x:Key="d_ColVolume">Об'єм</sys:String>
+</ResourceDictionary>

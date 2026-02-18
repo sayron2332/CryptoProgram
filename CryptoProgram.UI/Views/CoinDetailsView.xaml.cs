@@ -17,15 +17,14 @@ using System.Windows.Shapes;
 namespace CryptoProgram.UI.Views
 {
     /// <summary>
-    /// Interaction logic for ConverterView.xaml
+    /// Interaction logic for CoinDetailsView.xaml
     /// </summary>
-    public partial class ConverterView : Page
+    public partial class CoinDetailsView : Page
     {
-        public ConverterView(ConverterViewModel viewModel)
+        public CoinDetailsView(CoinDetailsViewModel vm)
         {
             InitializeComponent();
-            DataContext = viewModel;
+            DataContext = vm;
         }
-      
     }
 }

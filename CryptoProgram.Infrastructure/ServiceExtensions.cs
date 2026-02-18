@@ -9,15 +9,7 @@ namespace CryptoProgram.Infrastructure
 {
     public static class ServiceExtensions
     {
-        public static IServiceCollection AddDbContext(this IServiceCollection services, string connString)
-        {
-            services.AddDbContext<AppDbContext>(opt =>
-            {
-                opt.UseSqlServer(connString);
-                opt.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
-            }, ServiceLifetime.Transient);
-            return services;
-        }
+       
         public static IServiceCollection AddInfrastructureServices(this IServiceCollection services)
         {
             services.AddHttpClient("CoinGecko", client =>
@@ -30,10 +22,6 @@ namespace CryptoProgram.Infrastructure
             return services;
         }
        
-        public static IServiceCollection AddGenericRepository(this IServiceCollection services)
-        {
-            services.AddTransient(typeof(IRepository<>), typeof(Repository<>));
-            return services;
-        }
+       
     }
 }

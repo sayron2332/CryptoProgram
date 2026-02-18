@@ -1,0 +1,24 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <sys:String x:Key="m_Home">Home</sys:String>
+    <sys:String x:Key="m_Converter">Converter</sys:String>
+
+    <sys:String x:Key="h_Top">Top</sys:String>
+    <sys:String x:Key="h_Currencies">Currencies</sys:String>
+    <sys:String x:Key="m_LangToggle">UA</sys:String>
+    <sys:String x:Key="h_Count">Coin Count:</sys:String>
+    <sys:String x:Key="h_Update">Update</sys:String>
+    <sys:String x:Key="h_Search">Search</sys:String>
+
+    <sys:String x:Key="h_ColSymbol">Symbol</sys:String>
+    <sys:String x:Key="h_ColName">Name</sys:String>
+    <sys:String x:Key="h_ColPrice">Price (USD)</sys:String>
+
+    <sys:String x:Key="d_Price">Current Price</sys:String>
+    <sys:String x:Key="d_Change">24h Change</sys:String>
+    <sys:String x:Key="d_Cap">Market Cap</sys:String>
+    <sys:String x:Key="d_Markets">Available Markets</sys:String>
+    <sys:String x:Key="d_ColExchange">Exchange</sys:String>
+    <sys:String x:Key="d_ColVolume">Volume</sys:String>
+</ResourceDictionary>

@@ -19,7 +19,6 @@ namespace CryptoProgram.UI.ViewModels
         private readonly IServiceProvider _serviceProvider;
         private Page? _currentPage;
         public ICommand NavigateToHomeCommand { get; set; } = null!;
-        public ICommand NavigateToConverterCommand { get; set; } = null!;
         public Page? CurrentPage
         {
             get => _currentPage;
@@ -33,29 +32,31 @@ namespace CryptoProgram.UI.ViewModels
         public MainViewModel(IServiceProvider serviceProvider)
         {
             _serviceProvider = serviceProvider;
-            CreateNavigationCommands();
-            NavigateToHome();
-        }
-
-        private void CreateNavigationCommands()
-        {
             NavigateToHomeCommand = new RelayCommand(
                _ => NavigateToHome(),
                _ => !(CurrentPage is HomeView)
             );
+            NavigateToHome();
+        }
 
-            NavigateToConverterCommand = new RelayCommand(
-                _ => NavigateToConverter(),
-                _ => !(CurrentPage is ConverterView)
-            );
+        private async void NavigateToDetails(string coinId)
+        {
+            var detailsView = _serviceProvider.GetRequiredService<CoinDetailsView>();
+            if (detailsView.DataContext is CoinDetailsViewModel vm)
+            {
+                await vm.LoadCoinDetailsAsync(coinId);
+            }
+            CurrentPage = detailsView;
         }
         private void NavigateToHome()
         {
-            CurrentPage = _serviceProvider.GetRequiredService<HomeView>();
-        }
-        private void NavigateToConverter()
-        {
-            CurrentPage = _serviceProvider.GetRequiredService<ConverterView>();
+            var homeView = _serviceProvider.GetRequiredService<HomeView>();
+            if (homeView.DataContext is HomeViewModel vm)
+            {
+                vm.OnCoinSelected -= NavigateToDetails;
+                vm.OnCoinSelected += NavigateToDetails;
+            }
+            CurrentPage = homeView;
         }
         protected void OnPropertyChanged([CallerMemberName] string? name = null)
         {

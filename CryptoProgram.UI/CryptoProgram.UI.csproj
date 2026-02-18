@@ -10,7 +10,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\CryptoProgram.Core\CryptoProgram.Core.csproj" />
-    <ProjectReference Include="..\CryptoProgram.Infrastructure\CryptoProgram.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

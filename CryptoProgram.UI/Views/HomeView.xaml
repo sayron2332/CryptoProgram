@@ -3,90 +3,105 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:CryptoProgram.UI.Views"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Title="HomeView">
-    
+
     <Page.Resources>
         <Style TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#252526"/>
-            <Setter Property="Foreground" Value="Gold"/>
+            <Setter Property="Background" Value="{DynamicResource SecondaryBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource AccentColor}"/>
             <Setter Property="Padding" Value="10,5"/>
             <Setter Property="FontWeight" Value="Bold"/>
             <Setter Property="BorderThickness" Value="0,0,1,1"/>
-            <Setter Property="BorderBrush" Value="#3F3F46"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
         </Style>
 
         <Style TargetType="DataGrid">
             <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Background" Value="#1E1E1E"/>
+            <Setter Property="Background" Value="Transparent"/>
         </Style>
     </Page.Resources>
-    
-    <Grid Background="#1E1E1E">
+
+    <Grid Background="{DynamicResource PrimaryBackground}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <TextBlock Foreground="White" 
-           FontSize="20" 
-           Margin="20,15"
-           FontWeight="SemiBold">
-            <TextBlock.Text>
-                <Binding Path="CoinsCount" StringFormat="Top {0} Currencies" />
-            </TextBlock.Text>
-        </TextBlock>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="20,15">
+            <TextBlock Text="{DynamicResource h_Top}" 
+                       Foreground="{DynamicResource MainText}" FontSize="20" FontWeight="SemiBold"/>
+
+            <TextBlock Text="{Binding CoinsCount}" 
+                       Foreground="{DynamicResource AccentColor}" FontSize="20" FontWeight="Bold" Margin="8,0"/>
+
+            <TextBlock Text="{DynamicResource h_Currencies}" 
+                       Foreground="{DynamicResource MainText}" FontSize="20" FontWeight="SemiBold"/>
+        </StackPanel>
+
         <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="20,10">
-            <TextBlock Text="Кількість монет:" Foreground="White" VerticalAlignment="Center" Margin="0,0,10,0"/>
+            <TextBlock FontSize="16" Text="{DynamicResource h_Count}" Foreground="{DynamicResource MainText}" VerticalAlignment="Center" Margin="0,0,10,0"/>
 
             <TextBox Text="{Binding CoinsCount, UpdateSourceTrigger=PropertyChanged}" 
-             Width="50" 
-             Padding="5" 
-             Background="#2D2D30" 
-             Foreground="White" 
-             BorderBrush="#3F3F46"
-             VerticalAlignment="Center"/>
+                     Width="50" 
+                     Padding="5" 
+                     Background="{DynamicResource InputBackground}" 
+                     Foreground="{DynamicResource MainText}" 
+                     BorderBrush="{DynamicResource BorderColor}"
+                     VerticalAlignment="Center"/>
 
-            <Button Content="Оновити" 
-            Command="{Binding LoadDataCommand}" 
-            Margin="15,0,0,0" 
-            Padding="15,5"
-            Background="Gold" 
-            FontWeight="Bold"
-            Cursor="Hand"/>
+            <Button Content="{DynamicResource h_Update}" 
+                    Command="{Binding LoadDataCommand}" 
+                    Margin="15,0,0,0" 
+                    Padding="15,5"
+                    Background="{DynamicResource AccentColor}" 
+                    Foreground="{DynamicResource ButtonText}"
+                    FontWeight="Bold"
+                    Cursor="Hand"
+                    FontSize="13"/>
+
+            <TextBlock FontSize="16" Text="{DynamicResource h_Search}" Foreground="{DynamicResource MainText}" VerticalAlignment="Center" Margin="100,0,10,0"/>
+
+            <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" 
+                     Width="300" 
+                     Padding="5" 
+                     Background="{DynamicResource InputBackground}" 
+                     Foreground="{DynamicResource MainText}" 
+                     BorderBrush="{DynamicResource BorderColor}"
+                     VerticalAlignment="Center"/>
         </StackPanel>
+
         <DataGrid Grid.Row="2" 
-                  ItemsSource="{Binding TopCoins}" 
+                  ItemsSource="{Binding AllCoins}" 
+                  SelectedItem="{Binding SelectedCoin, Mode=TwoWay}"
                   AutoGenerateColumns="False" 
                   CanUserAddRows="False"
                   IsReadOnly="True"
                   Margin="20,0,20,20"
-                  Background="#2D2D30" 
-                  Foreground="White"
-                  BorderBrush="#3F3F46"
-                  RowBackground="#2D2D30"
-                  AlternatingRowBackground="#333337"
+                  Background="{DynamicResource InputBackground}" 
+                  Foreground="{DynamicResource MainText}"
+                  BorderBrush="{DynamicResource BorderColor}"
+                  RowBackground="{DynamicResource InputBackground}"
+                  AlternatingRowBackground="{DynamicResource SecondaryBackground}"
                   GridLinesVisibility="None">
 
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Symbol" 
+                <DataGridTextColumn Header="{DynamicResource h_ColSymbol}" 
                                     Binding="{Binding Symbol}" 
-                                    Width="100"/>
+                                    Width="100"
+                                    FontSize="16"/>
 
-                <DataGridTextColumn Header="Name" 
+                <DataGridTextColumn Header="{DynamicResource h_ColName}" 
                                     Binding="{Binding Name}" 
-                                    Width="*"/>
+                                    Width="*"
+                                    FontSize="16"/>
 
-                <DataGridTextColumn Header="Price (USD)" 
+                <DataGridTextColumn Header="{DynamicResource h_ColPrice}" 
                                     Binding="{Binding Price, StringFormat={}{0:N2} $}" 
-                                    Width="150"/>
-
-                <DataGridTextColumn Header="Change 24h" 
-                                    Binding="{Binding Change24h, StringFormat={}{0:P2}}" 
-                                    Width="120"/>
+                                    Width="150"
+                                    FontSize="16"/>
             </DataGrid.Columns>
         </DataGrid>
     </Grid>

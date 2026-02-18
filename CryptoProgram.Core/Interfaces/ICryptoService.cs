@@ -11,6 +11,7 @@ namespace CryptoProgram.Core.Interfaces
     public interface ICryptoService
     {
         public Task<IEnumerable<CoinDto>> GetTopCoinsAsync(int count);
+        public Task<DetailedCoinDto> GetCoinByIdAsync(string Id);
 
     }
 }
